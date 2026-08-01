@@ -10,7 +10,7 @@ from discord import app_commands
 from discord.ext import commands, tasks
 
 
-DB_PATH = os.getenv("DATABASE_PATH", "pokemon_league.db")
+DB_PATH = os.getenv("DATABASE_PATH", "/data/pokemon_league.db")
 TIMEZONE = ZoneInfo(os.getenv("TOURNAMENT_TIMEZONE", "America/Chicago"))
 
 
@@ -427,7 +427,7 @@ class PokemonLeagueBot(commands.Bot):
     async def setup_hook(self) -> None:
         initialize_database()
         scheduler.start()
-        test_guild = os.getenv("DISCORD_TEST_GUILD_ID", "765285366461628436")
+        test_guild = os.getenv("DISCORD_TEST_GUILD_ID")
         if test_guild:
             guild = discord.Object(id=int(test_guild))
             self.tree.copy_global_to(guild=guild)
