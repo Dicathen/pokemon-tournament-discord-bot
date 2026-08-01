@@ -20,7 +20,6 @@ COPY . .
 RUN mkdir -p /data \
     && chown -R nobody:nogroup /app /data
 
-USER nobody
 
 VOLUME ["/data"]
 
