@@ -1,0 +1,43 @@
+OffSeason 7.5 Test
+
+Round 1
+Brody vs Nicky
+Walsh vs Connor
+Greenwood vs Cat
+bye: Chase
+
+Round 2
+Walsh vs Greenwood
+Cat vs Chase
+Brody vs Connor
+bye: Nicky
+
+Round 3
+Chase vs Greenwood
+Connor vs Nicky
+Cat vs Brody
+bye: Walsh
+
+Round 4
+Connor vs Cat
+Greenwood vs Nicky
+Chase vs Walsh
+bye: Brody
+
+Round 5
+Greenwood vs Connor
+Nicky vs Walsh
+Chase vs Brody
+bye: Cat
+
+Round 6
+Nicky vs Cat
+Walsh vs Brody
+Connor vs Chase
+bye: Greenwood
+
+Round 7
+Brody vs Greenwood
+Cat vs Walsh
+Nicky vs Chase
+bye: Connor
