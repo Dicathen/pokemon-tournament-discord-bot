@@ -3,6 +3,7 @@ import os
 import sqlite3
 from dataclasses import dataclass
 from datetime import datetime
+from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import discord
@@ -1304,6 +1305,17 @@ async def on_ready() -> None:
 
 
 def main() -> None:
+    tournament_db = Path(__file__).resolve().with_name("tournament.db")
+    default_legacy_database_exists = Path(DB_PATH).is_file() and not tournament_db.is_file()
+    use_legacy_bot = not os.getenv("TOURNAMENT_DATABASE_PATH") and (
+        os.getenv("DATABASE_PATH") or default_legacy_database_exists
+    )
+    if not use_legacy_bot:
+        from tournament_bot import main as tournament_main
+
+        tournament_main()
+        return
+
     token = os.getenv("DISCORD_TOKEN")
     if not token:
         raise RuntimeError("Set the DISCORD_TOKEN environment variable.")

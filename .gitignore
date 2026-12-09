@@ -4,3 +4,8 @@ Keys.txt
 __pycache__/
 *.py[cod]
 .venv/
+.env.*.tmp
+*.db-wal
+*.db-shm
+logos/
+.tournament-seed-*
