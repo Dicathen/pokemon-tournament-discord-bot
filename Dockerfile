@@ -20,11 +20,9 @@ RUN pip install --no-cache-dir --upgrade pip \
 
 COPY . .
 
-RUN useradd --system --uid 1000 --home-dir /app --shell /usr/sbin/nologin bot \
-    && mkdir -p /data \
-    && chown -R bot:bot /app /data
-
-USER bot
+# Runs as root so it can write to root-owned volumes/bind mounts. To run
+# unprivileged (e.g. Unraid), pass --user 99:100 and give /data that owner.
+RUN mkdir -p /data
 
 VOLUME ["/data"]
 
