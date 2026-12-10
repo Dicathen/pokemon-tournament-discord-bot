@@ -3,7 +3,18 @@
 A Discord tournament administrator with persistent teams, weekly schedules, battle
 reporting, standings, role pings, and automatic Monday/Friday announcements.
 
-## Setup
+## Running OffSeason 7.5 Test
+
+1. Use Python 3.11 or newer and run `python -m pip install -r requirements.txt`.
+2. Set `DISCORD_TOKEN` for your bot and, if desired, `DISCORD_TEST_GUILD_ID` for the tournament server. An interactive start can also save these values in the local `.env` file.
+3. Run `python bot.py`. On a fresh checkout, the tournament bot creates a local `tournament.db` from the bundled SQLite snapshot. Use `/show_schedule` in the original Discord server to view the seven rounds.
+
+The [schedule text](schedules/season_7_5_schedule.txt) lists the matchups and byes.
+The snapshot preserves the tournament's teams, rosters, and recorded results. Team logos are installation-specific.
+The default startup uses an existing tournament database when one is present. A custom
+`TOURNAMENT_DATABASE_PATH` uses the specified database.
+
+## Legacy setup
 
 1. Install Python 3.11 or newer.
 2. Create a bot in the Discord Developer Portal.
@@ -25,7 +36,7 @@ Leave `DISCORD_TEST_GUILD_ID` unset in production. Global slash commands can tak
 up to an hour to appear. The default scheduler timezone is `America/Chicago`;
 change `TOURNAMENT_TIMEZONE` to another IANA timezone if needed.
 
-## Commands
+## Legacy commands
 
 - `/add_player player:@member` — asks for and stores the player's team name.
 - `/remove_team` — displays a selectable list and removes the chosen team.
