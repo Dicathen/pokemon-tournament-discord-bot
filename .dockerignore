@@ -25,19 +25,28 @@ env/
 .env
 .env.*
 !.env.example
+Keys.txt
 
-# Local databases and persistent data
+# Local databases and runtime files
+# (data/ is NOT ignored: it holds species_families.json and the
+#  bundled offseason_7_5_test.sqlite3 snapshot the bot needs.)
 *.db
 *.db-shm
 *.db-wal
-data/
+*.sqlite3-shm
+*.sqlite3-wal
+.tournament-seed-*
+logos/
 
-# Editor and OS files
+# Editor, OS and tooling files
 .vscode/
 .idea/
+.claude/
 .DS_Store
 Thumbs.db
 
 # Documentation and development files
 README.md
 docker-compose.yml
+Dockerfile
+.dockerignore

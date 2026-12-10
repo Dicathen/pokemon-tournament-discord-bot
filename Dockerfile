@@ -3,9 +3,12 @@ FROM python:3.13-slim
 LABEL org.opencontainers.image.title="Pokemon Tournament Discord Bot"
 LABEL org.opencontainers.image.source="https://github.com/CheesiePants/pokemon-tournament-discord-bot"
 
+# TOURNAMENT_DATABASE_PATH selects the tournament bot (bot.py falls back to the
+# legacy bot only when DATABASE_PATH is set and this is not). Team logos are
+# stored next to the database, so both live on the persistent /data volume.
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
-    DATABASE_PATH=/data/pokemon_league.db \
+    TOURNAMENT_DATABASE_PATH=/data/tournament.db \
     TOURNAMENT_TIMEZONE=America/Chicago
 
 WORKDIR /app
@@ -17,10 +20,14 @@ RUN pip install --no-cache-dir --upgrade pip \
 
 COPY . .
 
-RUN mkdir -p /data \
-    && chown -R nobody:nogroup /app /data
+RUN useradd --system --uid 1000 --home-dir /app --shell /usr/sbin/nologin bot \
+    && mkdir -p /data \
+    && chown -R bot:bot /app /data
 
+USER bot
 
 VOLUME ["/data"]
 
-CMD ["python", "bot.py"]
+# On first start, seed the volume with the bundled OffSeason 7.5 snapshot
+# (the engine only auto-seeds its default /app/tournament.db path).
+CMD ["sh", "-c", "if [ ! -e \"$TOURNAMENT_DATABASE_PATH\" ] && [ -f /app/data/offseason_7_5_test.sqlite3 ]; then mkdir -p \"$(dirname \"$TOURNAMENT_DATABASE_PATH\")\" && cp /app/data/offseason_7_5_test.sqlite3 \"$TOURNAMENT_DATABASE_PATH\"; fi; exec python bot.py"]
